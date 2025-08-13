@@ -6,6 +6,38 @@
   padding: 10rem 0;
   background-color: $white;
 
+  // Modificadores específicos para HOME
+  &--home {
+    .servicios__grid {
+      margin-top: 6rem;
+    }
+
+    .servicios__row {
+      justify-content: center;
+      gap: 8rem;
+
+      @include responsive(tablet) {
+        gap: 5rem;
+      }
+
+      @include responsive(mobile) {
+        gap: 3rem;
+      }
+    }
+
+    .servicios__service {
+      width: 200px;
+
+      @include responsive(tablet) {
+        width: 180px;
+      }
+
+      @include responsive(mobile) {
+        width: 160px;
+      }
+    }
+  }
+
   &__header {
     text-align: center;
     margin-bottom: 8rem;
@@ -43,7 +75,7 @@
     width: 100%;
     max-width: 1400px;
     height: 3px;
-    background-color: map-get($colors, 'halo');
+    background-color: map-get($colors, 'home'); // Usa el color pink de HOME
     margin: 0 auto;
     transform-origin: center;
   }
@@ -55,6 +87,10 @@
     max-width: 1200px;
     margin: 0 auto;
     margin-top: 8rem;
+
+    &--home {
+      max-width: 800px; // Más pequeño para solo 2 servicios
+    }
   }
 
   &__row {
@@ -63,29 +99,18 @@
     align-items: flex-start;
     gap: 4rem;
 
-    &--first {
-      // First row with 5 items
-    }
+    &--home {
+      gap: 10rem; // Mayor separación para 2 elementos
 
-    &--second {
-      // Second row with 4 items - needs extra spacing to center
-      max-width: 80%; // This helps center the 4 items
-      margin: 0 auto;
-    }
-
-    @include responsive(tablet) {
-      flex-wrap: wrap;
-      gap: 3rem;
-      
-      &--second {
-        max-width: 100%;
+      @include responsive(tablet) {
+        gap: 6rem;
       }
-    }
 
-    @include responsive(mobile) {
-      flex-direction: column;
-      align-items: center;
-      gap: 2.5rem;
+      @include responsive(mobile) {
+        flex-direction: column;
+        align-items: center;
+        gap: 4rem;
+      }
     }
   }
 
@@ -96,6 +121,20 @@
     align-items: center;
     flex: 0 0 auto;
     width: 180px;
+
+    &--home {
+      width: 250px;
+
+      .servicios__icon-wrapper {
+        width: 120px;
+        height: 120px;
+      }
+
+      .servicios__icon {
+        width: 80px;
+        height: 80px;
+      }
+    }
 
     @include responsive(tablet) {
       width: 150px;
@@ -119,7 +158,7 @@
     width: 60px;
     height: 60px;
     object-fit: contain;
-    filter: brightness(0) saturate(100%); // Makes all icons pure black
+    filter: brightness(0) saturate(100%);
     opacity: 0.9;
   }
 

@@ -1,53 +1,56 @@
 // src/assets/images/logo/index.js
-// Simple individual imports and exports
 
-// Import all logos
-import astonMartinLogoBlanco from './Aston Martin_Logo_Blanco.png';
-import astonMartinLogoNegro from './Aston martin_logo_negro.png';
-import commandoLogo from './Commando_Logo.png';
-import cybexLogo from './Cybex_Logo.png';
-import dodgeLogo from './Dodge_Logo.png';
-import donJulioLogo from './Don Julio_Logo.png';
-import fordLogo from './Ford.png';
-import haloLogoBlanco from './HALO_logo blanco.png';
-import haloLogoNegro from './HALOlogo_negro (1).png';
+// F1 Logos
+import f1LogoBlanco from './F1LogoBlanco.png';
+import f1LogoNegro from './F1LogoNegro.png';
+
+// H Group Logo
 import hgroupNegro from './Hgroup_negro.png';
-import highLifeLogo from './HighLife_ logo.png';
-import honorLogoNegro from './Honor_Logo_Negro.png';
-import kavakLogo from './Kavak logo.png';
-import lamborghiniLogoBlanco from './Lamborghini Logo_Blanco.png';
-import lamborghiniLogoNegro from './Lamborghini_logo negro.png';
-import mgLogo from './MG_Logo.png';
-import omodaLogo from './Omoda logo.png';
-import steveMaddenLogoNegro from './SteveMadden_Logo_negro.png';
-import yvesRocherBlanco from './Yves Rocher_Logo_Blanco.png';
-import yvesRocherNegro from './Yves Rocher-Logo_Negro.png';
-import zeekrBlanco from './Zeekr_Logo_Blanco.png';
-import zeekrNegro from './Zeekr_Logo_Negro.png';
 
+// HOME Logos
+import homeLogoNegro from './HOMElogo_negro (3).png';
+import homeLogoBlanco from './HOMElogoBlanco.png';
 
-// Export all logos individually
+// Kylie Logos
+import kylieLogoBlanco from './KylieLogoBlanco.png';
+import kylieLogoNegro from './KylieLogoNegro.png';
+
+// Colaboraciones Logo
+import logosColaboracionesHome from './LogosColaboraciones HOME.png';
+
+// Nissan Logos
+import nissanLogoBlanco from './NissanLogoBlanco.png';
+import nissanLogoNegro from './NissanLogoNegro.png';
+
+// Volvo Logos
+import volvoLogoBlanco from './VolvoLogoBlanco (1).png';
+import volvoLogoNegro from './VolvoLogoNegro.png';
+
+// Export all logos
 export {
-  astonMartinLogoBlanco,
-  astonMartinLogoNegro,
-  commandoLogo,
-  cybexLogo,
-  dodgeLogo,
-  donJulioLogo,
-  fordLogo,
-  haloLogoBlanco,
-  haloLogoNegro,
+  // F1
+  f1LogoBlanco,
+  f1LogoNegro,
+  
+  // H Group
   hgroupNegro,
-  highLifeLogo,
-  honorLogoNegro,
-  kavakLogo,
-  lamborghiniLogoBlanco,
-  lamborghiniLogoNegro,
-  mgLogo,
-  omodaLogo,
-  steveMaddenLogoNegro,
-  yvesRocherBlanco,
-  yvesRocherNegro,
-  zeekrBlanco,
-  zeekrNegro
+  
+  // HOME
+  homeLogoNegro,
+  homeLogoBlanco,
+  
+  // Kylie
+  kylieLogoBlanco,
+  kylieLogoNegro,
+  
+  // Colaboraciones
+  logosColaboracionesHome,
+  
+  // Nissan
+  nissanLogoBlanco,
+  nissanLogoNegro,
+  
+  // Volvo
+  volvoLogoBlanco,
+  volvoLogoNegro
 };

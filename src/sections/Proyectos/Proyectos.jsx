@@ -4,29 +4,16 @@ import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import ProjectModal from '../../components/ProjectModal';
 import {
-  astonMartinLogoBlanco,
-  lamborghiniLogoBlanco,
-  yvesRocherBlanco
+  f1LogoBlanco,
+  kylieLogoBlanco,
+  nissanLogoBlanco,
+  volvoLogoBlanco
 } from '../../assets/images/logo';
 import {
-  astonMartinHALO1,
-  astonMartinHALO2,
-  astonMartinHALO3,
-  astonMartinHALO4,
-  astonMartinHALO5,
-  astonMartinHALO6,
-  astonMartinPortadaHALO,
-  lamborghiniHALO1,
-  lamborghiniHALO2,
-  lamborghiniHALO3,
-  lamborghiniHALO4,
-  lamborghiniHALO5,
-  lamborghiniHALO6,
-  lamborghiniPortadaHALO,
-  yvesRocherHALO1,
-  yvesRocherHALO2,
-  yvesRocherHALO3,
-  yvesRocherHALO4
+  f1PortadaHome,
+  kyliePortadaHome,
+  nissanPortadaHome,
+  volvoPortadaHome
 } from '../../assets/images/projects';
 import './Proyectos.scss';
 
@@ -38,57 +25,56 @@ const Proyectos = () => {
   const carouselRef = useRef(null);
   const [selectedProject, setSelectedProject] = useState(null);
   const [isModalOpen, setIsModalOpen] = useState(false);
+  const [isMobile, setIsMobile] = useState(false);
 
   const projects = [
     {
-      id: 'aston-martin',
-      name: 'Aston Martin',
-      logo: astonMartinLogoBlanco,
-      image: astonMartinPortadaHALO,
-      galleryImages: [
-        astonMartinHALO1,
-        astonMartinHALO2,
-        astonMartinHALO3,
-        astonMartinHALO4,
-        astonMartinHALO5,
-        astonMartinHALO6
-      ],
-      description: 'Colaboramos con Aston Martin en la creación de contenido audiovisual exclusivo para el lanzamiento de sus modelos de lujo, capturando la esencia británica y la elegancia atemporal de la marca.',
-      brandColor: '#003E2F'
+      id: 'f1',
+      name: 'Formula 1',
+      logo: f1LogoBlanco,
+      image: f1PortadaHome,
+      galleryImages: [f1PortadaHome], // Agregamos la imagen al array
+      description: 'Experiencias inmersivas de Formula 1 con simuladores de carreras, activaciones de marca y pop-ups temáticos en centros comerciales y eventos.',
+      brandColor: '#FF1E00'
     },
     {
-      id: 'lamborghini',
-      name: 'Lamborghini',
-      logo: lamborghiniLogoBlanco,
-      image: lamborghiniPortadaHALO,
-      galleryImages: [
-        lamborghiniHALO1,
-        lamborghiniHALO2,
-        lamborghiniHALO3,
-        lamborghiniHALO4,
-        lamborghiniHALO5,
-        lamborghiniHALO6
-      ],
-      description: 'Contenido audiovisual de ultra lujo para Lamborghini, capturando la exclusividad, el diseño italiano y la experiencia única de conducir estos súper deportivos.',
-      brandColor: '#000000'
+      id: 'kylie',
+      name: 'Kylie Cosmetics',
+      logo: kylieLogoBlanco,
+      image: kyliePortadaHome,
+      galleryImages: [kyliePortadaHome], // Agregamos la imagen al array
+      description: 'Pop-ups exclusivos y stands interactivos para Kylie Cosmetics, creando experiencias de belleza únicas y personalizadas.',
+      brandColor: '#FFB3BA'
     },
     {
-      id: 'yves-rocher',
-      name: 'Yves Rocher',
-      logo: yvesRocherBlanco,
-      image: yvesRocherHALO1,
-      galleryImages: [
-        yvesRocherHALO1,
-        yvesRocherHALO2,
-        yvesRocherHALO3,
-        yvesRocherHALO4
-      ],
-      description: 'Producción de contenido natural y fresco para Yves Rocher, comunicando los valores de belleza botánica y sustentabilidad de la marca francesa.',
-      brandColor: '#7FB539'
+      id: 'nissan',
+      name: 'Nissan',
+      logo: nissanLogoBlanco,
+      image: nissanPortadaHome,
+      galleryImages: [nissanPortadaHome], // Agregamos la imagen al array
+      description: 'Test drives experienciales y stands innovadores para Nissan, conectando con los clientes a través de la tecnología y la emoción de conducir.',
+      brandColor: '#C3002F'
+    },
+    {
+      id: 'volvo',
+      name: 'Volvo',
+      logo: volvoLogoBlanco,
+      image: volvoPortadaHome,
+      galleryImages: [volvoPortadaHome], // Agregamos la imagen al array
+      description: 'Espacios premium y test drives exclusivos para Volvo, comunicando seguridad, sustentabilidad y diseño escandinavo.',
+      brandColor: '#003057'
     }
   ];
 
   useEffect(() => {
+    // Check if mobile
+    const checkMobile = () => {
+      setIsMobile(window.innerWidth <= 768);
+    };
+    
+    checkMobile();
+    window.addEventListener('resize', checkMobile);
+
     const ctx = gsap.context(() => {
       // Title animation
       gsap.fromTo(titleRef.current,
@@ -133,26 +119,47 @@ const Proyectos = () => {
         }
       );
 
-      // Brand items animation
-      gsap.fromTo('.proyectos__brand',
-        { opacity: 0, scale: 0.9 },
-        {
-          opacity: 1,
-          scale: 1,
-          duration: 0.6,
-          stagger: 0.1,
-          ease: 'power3.out',
-          delay: 0.8,
-          scrollTrigger: {
-            trigger: '.proyectos__brands',
-            start: 'top 80%'
+      // Brand items animation for desktop
+      if (!isMobile) {
+        gsap.fromTo('.proyectos__brand',
+          { opacity: 0, scale: 0.9 },
+          {
+            opacity: 1,
+            scale: 1,
+            duration: 0.6,
+            stagger: 0.1,
+            ease: 'power3.out',
+            delay: 0.8,
+            scrollTrigger: {
+              trigger: '.proyectos__brands',
+              start: 'top 80%'
+            }
           }
-        }
-      );
+        );
+      } else {
+        // Mobile stories animation
+        gsap.fromTo('.proyectos__story',
+          { opacity: 0, y: 30 },
+          {
+            opacity: 1,
+            y: 0,
+            duration: 0.5,
+            stagger: 0.1,
+            ease: 'power3.out',
+            scrollTrigger: {
+              trigger: '.proyectos__stories',
+              start: 'top 80%'
+            }
+          }
+        );
+      }
     }, sectionRef);
 
-    return () => ctx.revert();
-  }, []);
+    return () => {
+      ctx.revert();
+      window.removeEventListener('resize', checkMobile);
+    };
+  }, [isMobile]);
 
   const handleProjectClick = (project) => {
     setSelectedProject(project);
@@ -173,35 +180,51 @@ const Proyectos = () => {
         </div>
 
         <div className="proyectos__carousel" ref={carouselRef}>
-          <div className="proyectos__brands">
-            {projects.map((project) => (
-              <div
-                key={project.id}
-                className="proyectos__brand"
-                onClick={() => handleProjectClick(project)}
-              >
-                <div className="proyectos__brand-container">
-                  {/* Background image */}
-                  <div 
-                    className="proyectos__brand-bg" 
-                    style={{ backgroundImage: `url(${project.image})` }}
-                  />
-                  
-                  {/* Glass overlay */}
-                  <div className="proyectos__brand-overlay" />
-                  
-                  {/* Brand logo */}
-                  <div className="proyectos__brand-content">
-                    <img 
-                      src={project.logo} 
-                      alt={project.name}
-                      className="proyectos__brand-logo"
+          {!isMobile ? (
+            // Desktop - Horizontal Carousel
+            <div className="proyectos__brands">
+              {projects.map((project) => (
+                <div
+                  key={project.id}
+                  className="proyectos__brand"
+                  onClick={() => handleProjectClick(project)}
+                >
+                  <div className="proyectos__brand-container">
+                    <div 
+                      className="proyectos__brand-bg" 
+                      style={{ backgroundImage: `url(${project.image})` }}
                     />
+                    <div className="proyectos__brand-overlay" />
+                    <div className="proyectos__brand-content">
+                      <img 
+                        src={project.logo} 
+                        alt={project.name}
+                        className="proyectos__brand-logo"
+                      />
+                    </div>
                   </div>
                 </div>
-              </div>
-            ))}
-          </div>
+              ))}
+            </div>
+          ) : (
+            // Mobile - Instagram Stories
+            <div className="proyectos__stories">
+              {projects.map((project) => (
+                <div
+                  key={project.id}
+                  className="proyectos__story"
+                  onClick={() => handleProjectClick(project)}
+                >
+                  <div className="proyectos__story-ring">
+                    <div className="proyectos__story-image">
+                      <img src={project.image} alt={project.name} />
+                    </div>
+                  </div>
+                  <p className="proyectos__story-name">{project.name}</p>
+                </div>
+              ))}
+            </div>
+          )}
         </div>
       </div>
 

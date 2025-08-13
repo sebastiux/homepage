@@ -4,15 +4,8 @@ import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { useLanguage } from '../../contexts/LanguageContext';
 import {
-  iconAftermovies,
-  iconAnimacion,
-  iconBrandedContent,
-  iconContenidoRedes,
-  iconFooh,
-  iconShootings,
-  iconTestimoniales,
-  iconTvSeries,
-  iconVideoclips
+  popUpIcon,
+  testDriveIcon
 } from '../../assets/images/icons';
 import './Servicios.scss';
 
@@ -22,72 +15,39 @@ const Servicios = () => {
   const { t } = useLanguage();
   const sectionRef = useRef(null);
   const titleRef = useRef(null);
+  const subtitleRef = useRef(null);
   const servicesRef = useRef([]);
 
   const services = [
     {
-      id: 'branded-content',
-      icon: iconBrandedContent,
-      title: 'BRANDED CONTENT'
+      id: 'pop-ups',
+      icon: popUpIcon,
+      title: 'Pop Ups'
     },
     {
-      id: 'shootings',
-      icon: iconShootings,
-      title: 'SHOOTINGS FOTOGRÁFICO'
-    },
-    {
-      id: 'contenido-redes',
-      icon: iconContenidoRedes,
-      title: 'CONTENIDO REDES SOCIALES'
-    },
-    {
-      id: 'aftermovies',
-      icon: iconAftermovies,
-      title: 'AFTERMOVIES'
-    },
-    {
-      id: 'videoclips',
-      icon: iconVideoclips,
-      title: 'VIDEOCLIPS'
-    },
-    {
-      id: 'tv-series',
-      icon: iconTvSeries,
-      title: 'MOVIES/TV SERIES'
-    },
-    {
-      id: 'testimoniales',
-      icon: iconTestimoniales,
-      title: 'TESTIMONIALES'
-    },
-    {
-      id: 'animacion',
-      icon: iconAnimacion,
-      title: 'ANIMACIÓN'
-    },
-    {
-      id: 'fooh',
-      icon: iconFooh,
-      title: 'CGI/FOOH'
+      id: 'test-drive',
+      icon: testDriveIcon,
+      title: 'Test Drive'
     }
   ];
 
   useEffect(() => {
     const ctx = gsap.context(() => {
-      // Header animations
-      gsap.fromTo('.servicios__subtitle',
+      // Subtitle animation
+      gsap.fromTo(subtitleRef.current,
         { opacity: 0, y: 30 },
         {
           opacity: 1,
           y: 0,
-          duration: 0.8,
+          duration: 1,
           scrollTrigger: {
-            trigger: '.servicios__subtitle',
-            start: 'top 80%',
+            trigger: subtitleRef.current,
+            start: 'top 85%',
           }
         }
       );
 
+      // Title animation
       gsap.fromTo(titleRef.current,
         { opacity: 0, y: 50 },
         {
@@ -102,6 +62,7 @@ const Servicios = () => {
         }
       );
 
+      // Line animation
       gsap.fromTo('.servicios__line',
         { scaleX: 0 },
         {
@@ -117,16 +78,19 @@ const Servicios = () => {
 
       // Services animation
       gsap.fromTo(servicesRef.current,
-        { opacity: 0, y: 50 },
+        { 
+          opacity: 0, 
+          y: 50 
+        },
         {
           opacity: 1,
           y: 0,
-          duration: 0.6,
-          stagger: 0.1,
+          duration: 0.8,
+          stagger: 0.2,
           ease: 'power3.out',
           scrollTrigger: {
-            trigger: sectionRef.current,
-            start: 'top 70%',
+            trigger: '.servicios__grid',
+            start: 'top 75%',
           }
         }
       );
@@ -135,61 +99,40 @@ const Servicios = () => {
     return () => ctx.revert();
   }, []);
 
-return (
-  <section className="servicios" id="servicios" ref={sectionRef}>
-    <div className="container">
-      <div className="servicios__header">
-        <p className="servicios__subtitle">
-          NOS DEDICAMOS A CONTAR HISTORIAS A TRAVÉS DE LA PRODUCCIÓN Y EDICIÓN AUDIOVISUAL
-        </p>
-        <h2 className="servicios__title" ref={titleRef}>SERVICIOS</h2>
-        <div className="servicios__line"></div>
-      </div>
-
-      <div className="servicios__grid">
-        {/* First row - 5 items */}
-        <div className="servicios__row servicios__row--first">
-          {services.slice(0, 5).map((service, index) => (
-            <div
-              key={service.id}
-              ref={el => servicesRef.current[index] = el}
-              className="servicios__service"
-            >
-              <div className="servicios__icon-wrapper">
-                <img 
-                  src={service.icon} 
-                  alt={service.title} 
-                  className="servicios__icon"
-                />
-              </div>
-              <h3 className="servicios__service-title">{service.title}</h3>
-            </div>
-          ))}
+  return (
+    <section className="servicios servicios--home" id="servicios" ref={sectionRef}>
+      <div className="container">
+        <div className="servicios__header">
+          <p className="servicios__subtitle" ref={subtitleRef}>
+            Nos dedicamos a idear y ejecutar experiencias BTL en CC y eventos
+          </p>
+          <h2 className="servicios__title" ref={titleRef}>SERVICIOS</h2>
+          <div className="servicios__line"></div>
         </div>
 
-        {/* Second row - 4 items */}
-        <div className="servicios__row servicios__row--second">
-          {services.slice(5, 9).map((service, index) => (
-            <div
-              key={service.id}
-              ref={el => servicesRef.current[index + 5] = el}
-              className="servicios__service"
-            >
-              <div className="servicios__icon-wrapper">
-                <img 
-                  src={service.icon} 
-                  alt={service.title} 
-                  className="servicios__icon"
-                />
+        <div className="servicios__grid servicios__grid--home">
+          <div className="servicios__row servicios__row--home">
+            {services.map((service, index) => (
+              <div
+                key={service.id}
+                ref={el => servicesRef.current[index] = el}
+                className="servicios__service servicios__service--home"
+              >
+                <div className="servicios__icon-wrapper">
+                  <img 
+                    src={service.icon} 
+                    alt={service.title} 
+                    className="servicios__icon"
+                  />
+                </div>
+                <h3 className="servicios__service-title">{service.title}</h3>
               </div>
-              <h3 className="servicios__service-title">{service.title}</h3>
-            </div>
-          ))}
+            ))}
+          </div>
         </div>
       </div>
-    </div>
-  </section>
-);
+    </section>
+  );
 };
 
 export default Servicios;
